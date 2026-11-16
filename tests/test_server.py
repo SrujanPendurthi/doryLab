@@ -24,7 +24,7 @@ def test_server_args_embeddings_and_ctx():
     assert a[a.index("-c") + 1] == "200" and a[a.index("-np") + 1] == "2"
 
 
-def test_server_bad_model_raises():
+def test_server_bad_model_raises(idle_llama_server):
     p = free_port()
     with pytest.raises(RuntimeError):
         Server(server_args(Path("/nonexistent.gguf"), 1, p), p, startup_timeout=30)
@@ -32,7 +32,7 @@ def test_server_bad_model_raises():
 
 
 @pytest.mark.integration
-def test_real_server_completes(gguf):
+def test_real_server_completes(gguf, idle_llama_server):
     from dory.client import complete
 
     p = free_port()

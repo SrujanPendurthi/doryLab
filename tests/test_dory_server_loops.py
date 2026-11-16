@@ -65,9 +65,10 @@ def generate_references():
     from dory.evalsets import load_split, MAX_TOKENS
     binary_sha = hashlib.sha256((STOCK_BIN / "llama-server").read_bytes()).hexdigest()
     for k in (1, 2, 4):
-        assert not subprocess.run(["pgrep", "-fl", "llama-server"], capture_output=True).stdout
+        assert subprocess.run(["pgrep", "-x", "llama-server"], capture_output=True).returncode != 0
+        assert subprocess.run(["lsof", "-nP", "-iTCP:8083", "-sTCP:LISTEN"], capture_output=True).returncode != 0
         port = free_port()
-        args = server_args(GGUF, k, port, slots=1, ctx_per_slot=CTX, extra=["--jinja", *EXTRA])
+        args = server_args(GGUF, k, port, slots=1, ctx_per_slot=CTX, kv_type="f16", extra=["--jinja", *EXTRA])
         with pytest.MonkeyPatch.context() as mp:
             mp.setenv("DORY_LLAMA_BIN", str(STOCK_BIN))
             with Server(args, port) as server:
@@ -106,8 +107,9 @@ class Patched:
     def restart(self, spec=False, extra=()):
         self.stop()
         port = free_port()
-        assert not subprocess.run(["pgrep", "-fl", "llama-server"], capture_output=True).stdout, "another llama-server is running"
-        self.s = Server(server_args(GGUF, 4, port, slots=1, ctx_per_slot=CTX, extra=[*EXTRA, *extra], runtime_loops=True,
+        assert subprocess.run(["pgrep", "-x", "llama-server"], capture_output=True).returncode != 0, "another llama-server is running"
+        assert subprocess.run(["lsof", "-nP", "-iTCP:8083", "-sTCP:LISTEN"], capture_output=True).returncode != 0, "port 8083 is occupied"
+        self.s = Server(server_args(GGUF, 4, port, slots=1, ctx_per_slot=CTX, kv_type="f16", extra=[*EXTRA, *extra], runtime_loops=True,
                                     spec_draft_loops=1 if spec else None), port)
         self.spec = spec
         return self.s.url

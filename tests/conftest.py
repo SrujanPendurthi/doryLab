@@ -1,4 +1,5 @@
 import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -21,3 +22,9 @@ def pytest_collection_modifyitems(config, items):
 @pytest.fixture
 def gguf():
     return Path(os.environ["DORY_GGUF"])
+
+
+@pytest.fixture
+def idle_llama_server():
+    assert subprocess.run(["pgrep", "-x", "llama-server"], capture_output=True).returncode != 0, "another llama-server is running"
+    assert subprocess.run(["lsof", "-nP", "-iTCP:8083", "-sTCP:LISTEN"], capture_output=True).returncode != 0, "port 8083 is occupied"
