@@ -1,0 +1,409 @@
+{
+  "measured_utc": "2026-11-16T03:20:27.524163+00:00",
+  "kv_type": "q8_0",
+  "draft_kv_type": "q8_0",
+  "spec_draft_loops": 1,
+  "rss_sampling_seconds": 0.1,
+  "measurements": [
+    {
+      "ctx": 65536,
+      "peak_rss_kib": 8780208,
+      "samples": 40,
+      "args": [
+        "-m",
+        "/Users/srujanpendurthi/Projects/Current/doryAgent/.worktrees/pi/models/dory-q5.gguf",
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "--temp",
+        "0",
+        "--seed",
+        "0",
+        "-np",
+        "1",
+        "-c",
+        "65536",
+        "--port",
+        "60101",
+        "--jinja",
+        "--spec-type",
+        "draft-simple",
+        "--spec-draft-n-max",
+        "4",
+        "--spec-draft-loops",
+        "1",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-ctkd",
+        "q8_0",
+        "-ctvd",
+        "q8_0",
+        "--verbosity",
+        "4"
+      ],
+      "warmups": {
+        "1": {
+          "wall_seconds": 0.441998333997617,
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 23,
+            "total_tokens": 26,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 23,
+            "prompt_ms": 289.522,
+            "prompt_per_token_ms": 12.587913043478261,
+            "prompt_per_second": 79.4412859817216,
+            "predicted_n": 3,
+            "predicted_ms": 149.829,
+            "predicted_per_token_ms": 74.9145,
+            "predicted_per_second": 13.348550681109797,
+            "n_loops": 1
+          },
+          "output": "Hello!"
+        },
+        "2": {
+          "wall_seconds": 0.7255813750016387,
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 23,
+            "total_tokens": 26,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 23,
+            "prompt_ms": 388.073,
+            "prompt_per_token_ms": 16.87273913043478,
+            "prompt_per_second": 59.26719972788626,
+            "predicted_n": 3,
+            "predicted_ms": 300.787,
+            "predicted_per_token_ms": 150.3935,
+            "predicted_per_second": 6.649223536921476,
+            "draft_n": 4,
+            "draft_n_accepted": 1,
+            "n_loops": 2
+          },
+          "output": "Hello!"
+        },
+        "4": {
+          "wall_seconds": 1.6438319580047391,
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 23,
+            "total_tokens": 33,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 23,
+            "prompt_ms": 555.539,
+            "prompt_per_token_ms": 24.15386956521739,
+            "prompt_per_second": 41.401233756765954,
+            "predicted_n": 10,
+            "predicted_ms": 1045.007,
+            "predicted_per_token_ms": 116.1118888888889,
+            "predicted_per_second": 8.612382500787076,
+            "draft_n": 12,
+            "draft_n_accepted": 6,
+            "n_loops": 4
+          },
+          "output": "Hello! How can I help you today?"
+        }
+      },
+      "buffer_log": [
+        "0.00.870.063 I llama_kv_cache:       MTL0 KV buffer size =  3264.00 MiB",
+        "0.00.870.067 I llama_kv_cache: size = 3264.00 MiB ( 65536 cells,  24 layers,  1/1 seqs), K (q8_0): 1632.00 MiB, V (q8_0): 1632.00 MiB",
+        "0.00.881.991 I llama_kv_cache:       MTL0 KV buffer size =   229.50 MiB",
+        "0.00.881.994 I llama_kv_cache: size =  229.50 MiB (  1536 cells,  72 layers,  1/1 seqs), K (q8_0):  114.75 MiB, V (q8_0):  114.75 MiB",
+        "0.00.914.710 I sched_reserve:       MTL0 compute buffer size =   386.55 MiB",
+        "0.00.914.712 I sched_reserve:        CPU compute buffer size =    86.06 MiB",
+        "0.01.128.992 I llama_kv_cache:       MTL0 KV buffer size =  1224.00 MiB",
+        "0.01.128.997 I llama_kv_cache: size = 1224.00 MiB ( 65536 cells,   9 layers,  1/1 seqs), K (q8_0):  612.00 MiB, V (q8_0):  612.00 MiB",
+        "0.01.133.436 I llama_kv_cache:       MTL0 KV buffer size =    86.06 MiB",
+        "0.01.133.439 I llama_kv_cache: size =   86.06 MiB (  1536 cells,  27 layers,  1/1 seqs), K (q8_0):   43.03 MiB, V (q8_0):   43.03 MiB",
+        "0.01.151.406 I sched_reserve:       MTL0 compute buffer size =   386.55 MiB",
+        "0.01.151.408 I sched_reserve:        CPU compute buffer size =    86.06 MiB"
+      ],
+      "peak_rss_gb": 8.990932992
+    },
+    {
+      "ctx": 98304,
+      "peak_rss_kib": 11090000,
+      "samples": 39,
+      "args": [
+        "-m",
+        "/Users/srujanpendurthi/Projects/Current/doryAgent/.worktrees/pi/models/dory-q5.gguf",
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "--temp",
+        "0",
+        "--seed",
+        "0",
+        "-np",
+        "1",
+        "-c",
+        "98304",
+        "--port",
+        "60113",
+        "--jinja",
+        "--spec-type",
+        "draft-simple",
+        "--spec-draft-n-max",
+        "4",
+        "--spec-draft-loops",
+        "1",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-ctkd",
+        "q8_0",
+        "-ctvd",
+        "q8_0",
+        "--verbosity",
+        "4"
+      ],
+      "warmups": {
+        "1": {
+          "wall_seconds": 0.4816276670026127,
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 23,
+            "total_tokens": 26,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 23,
+            "prompt_ms": 312.726,
+            "prompt_per_token_ms": 13.596782608695651,
+            "prompt_per_second": 73.54681094632362,
+            "predicted_n": 3,
+            "predicted_ms": 164.384,
+            "predicted_per_token_ms": 82.192,
+            "predicted_per_second": 12.166634222308742,
+            "n_loops": 1
+          },
+          "output": "Hello!"
+        },
+        "2": {
+          "wall_seconds": 0.7335388749997946,
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 23,
+            "total_tokens": 26,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 23,
+            "prompt_ms": 400.361,
+            "prompt_per_token_ms": 17.407,
+            "prompt_per_second": 57.448153041879706,
+            "predicted_n": 3,
+            "predicted_ms": 293.174,
+            "predicted_per_token_ms": 146.587,
+            "predicted_per_second": 6.8218873433524125,
+            "draft_n": 4,
+            "draft_n_accepted": 1,
+            "n_loops": 2
+          },
+          "output": "Hello!"
+        },
+        "4": {
+          "wall_seconds": 1.551981500000693,
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 23,
+            "total_tokens": 33,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 23,
+            "prompt_ms": 570.594,
+            "prompt_per_token_ms": 24.808434782608696,
+            "prompt_per_second": 40.30887110625068,
+            "predicted_n": 10,
+            "predicted_ms": 939.348,
+            "predicted_per_token_ms": 104.372,
+            "predicted_per_second": 9.581113708657496,
+            "draft_n": 12,
+            "draft_n_accepted": 6,
+            "n_loops": 4
+          },
+          "output": "Hello! How can I help you today?"
+        }
+      },
+      "buffer_log": [
+        "0.00.651.164 I llama_kv_cache:       MTL0 KV buffer size =  4896.00 MiB",
+        "0.00.651.169 I llama_kv_cache: size = 4896.00 MiB ( 98304 cells,  24 layers,  1/1 seqs), K (q8_0): 2448.00 MiB, V (q8_0): 2448.00 MiB",
+        "0.00.662.808 I llama_kv_cache:       MTL0 KV buffer size =   229.50 MiB",
+        "0.00.662.812 I llama_kv_cache: size =  229.50 MiB (  1536 cells,  72 layers,  1/1 seqs), K (q8_0):  114.75 MiB, V (q8_0):  114.75 MiB",
+        "0.00.699.517 I sched_reserve:       MTL0 compute buffer size =   546.58 MiB",
+        "0.00.699.521 I sched_reserve:        CPU compute buffer size =   118.06 MiB",
+        "0.00.960.883 I llama_kv_cache:       MTL0 KV buffer size =  1836.00 MiB",
+        "0.00.960.887 I llama_kv_cache: size = 1836.00 MiB ( 98304 cells,   9 layers,  1/1 seqs), K (q8_0):  918.00 MiB, V (q8_0):  918.00 MiB",
+        "0.00.966.901 I llama_kv_cache:       MTL0 KV buffer size =    86.06 MiB",
+        "0.00.966.904 I llama_kv_cache: size =   86.06 MiB (  1536 cells,  27 layers,  1/1 seqs), K (q8_0):   43.03 MiB, V (q8_0):   43.03 MiB",
+        "0.01.005.574 I sched_reserve:       MTL0 compute buffer size =   546.58 MiB",
+        "0.01.005.577 I sched_reserve:        CPU compute buffer size =   118.06 MiB"
+      ],
+      "peak_rss_gb": 11.35616
+    },
+    {
+      "ctx": 131072,
+      "peak_rss_kib": 13313712,
+      "samples": 41,
+      "args": [
+        "-m",
+        "/Users/srujanpendurthi/Projects/Current/doryAgent/.worktrees/pi/models/dory-q5.gguf",
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "--temp",
+        "0",
+        "--seed",
+        "0",
+        "-np",
+        "1",
+        "-c",
+        "131072",
+        "--port",
+        "60128",
+        "--jinja",
+        "--spec-type",
+        "draft-simple",
+        "--spec-draft-n-max",
+        "4",
+        "--spec-draft-loops",
+        "1",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-ctkd",
+        "q8_0",
+        "-ctvd",
+        "q8_0",
+        "--verbosity",
+        "4"
+      ],
+      "warmups": {
+        "1": {
+          "wall_seconds": 0.43417337499704445,
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 23,
+            "total_tokens": 26,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 23,
+            "prompt_ms": 287.65,
+            "prompt_per_token_ms": 12.506521739130434,
+            "prompt_per_second": 79.95828263514689,
+            "predicted_n": 3,
+            "predicted_ms": 144.175,
+            "predicted_per_token_ms": 72.0875,
+            "predicted_per_second": 13.87203051846714,
+            "n_loops": 1
+          },
+          "output": "Hello!"
+        },
+        "2": {
+          "wall_seconds": 0.6998498329994618,
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 23,
+            "total_tokens": 26,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 23,
+            "prompt_ms": 377.387,
+            "prompt_per_token_ms": 16.40813043478261,
+            "prompt_per_second": 60.94539557536429,
+            "predicted_n": 3,
+            "predicted_ms": 287.169,
+            "predicted_per_token_ms": 143.5845,
+            "predicted_per_second": 6.964540044364121,
+            "draft_n": 4,
+            "draft_n_accepted": 1,
+            "n_loops": 2
+          },
+          "output": "Hello!"
+        },
+        "4": {
+          "wall_seconds": 1.5580745420011226,
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 23,
+            "total_tokens": 33,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 23,
+            "prompt_ms": 564.052,
+            "prompt_per_token_ms": 24.524,
+            "prompt_per_second": 40.77638231936062,
+            "predicted_n": 10,
+            "predicted_ms": 951.274,
+            "predicted_per_token_ms": 105.69711111111111,
+            "predicted_per_second": 9.460996516250837,
+            "draft_n": 12,
+            "draft_n_accepted": 6,
+            "n_loops": 4
+          },
+          "output": "Hello! How can I help you today?"
+        }
+      },
+      "buffer_log": [
+        "0.00.750.502 I llama_kv_cache:       MTL0 KV buffer size =  6528.00 MiB",
+        "0.00.750.506 I llama_kv_cache: size = 6528.00 MiB (131072 cells,  24 layers,  1/1 seqs), K (q8_0): 3264.00 MiB, V (q8_0): 3264.00 MiB",
+        "0.00.762.875 I llama_kv_cache:       MTL0 KV buffer size =   229.50 MiB",
+        "0.00.762.877 I llama_kv_cache: size =  229.50 MiB (  1536 cells,  72 layers,  1/1 seqs), K (q8_0):  114.75 MiB, V (q8_0):  114.75 MiB",
+        "0.00.802.796 I sched_reserve:       MTL0 compute buffer size =   706.62 MiB",
+        "0.00.802.799 I sched_reserve:        CPU compute buffer size =   150.06 MiB",
+        "0.01.266.855 I llama_kv_cache:       MTL0 KV buffer size =  2448.00 MiB",
+        "0.01.266.861 I llama_kv_cache: size = 2448.00 MiB (131072 cells,   9 layers,  1/1 seqs), K (q8_0): 1224.00 MiB, V (q8_0): 1224.00 MiB",
+        "0.01.274.969 I llama_kv_cache:       MTL0 KV buffer size =    86.06 MiB",
+        "0.01.274.972 I llama_kv_cache: size =   86.06 MiB (  1536 cells,  27 layers,  1/1 seqs), K (q8_0):   43.03 MiB, V (q8_0):   43.03 MiB",
+        "0.01.402.156 I sched_reserve:       MTL0 compute buffer size =   706.62 MiB",
+        "0.01.402.160 I sched_reserve:        CPU compute buffer size =   150.06 MiB"
+      ],
+      "peak_rss_gb": 13.633241088
+    }
+  ],
+  "chosen_ctx": 131072
+}

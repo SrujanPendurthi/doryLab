@@ -39,6 +39,8 @@ def server_args(gguf: Path, k: int, port: int, slots: int = 4, ctx_per_slot: int
         a += ["-md", str(draft), "-ngld", "99", "--spec-type", "draft-simple", "--spec-draft-n-max", "4"]
     if kv_type == "q8_0":
         a += ["-ctk", "q8_0", "-ctv", "q8_0"]
+        if draft is not None or spec_draft_loops is not None:
+            a += ["-ctkd", "q8_0", "-ctvd", "q8_0"]
     if embeddings:
         a += ["--embeddings", "--pooling", "last"]
     return a + list(extra)

@@ -74,3 +74,10 @@ def test_server_args_runtime_loops():
     i = a.index("--spec-type")
     assert a[i:i + 6] == ["--spec-type", "draft-simple", "--spec-draft-n-max", "4", "--spec-draft-loops", "1"]
     assert "--spec-type" not in server_args(Path("m.gguf"), 4, 8080, runtime_loops=True)
+
+
+def test_q8_applies_to_same_weights_draft():
+    args = server_args(Path("m.gguf"), 4, 8080, kv_type="q8_0",
+                       runtime_loops=True, spec_draft_loops=1)
+    for flag in ("-ctk", "-ctv", "-ctkd", "-ctvd"):
+        assert args[args.index(flag) + 1] == "q8_0"
