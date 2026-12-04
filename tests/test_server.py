@@ -24,7 +24,7 @@ def test_server_args_embeddings_and_ctx():
     assert a[a.index("-c") + 1] == "200" and a[a.index("-np") + 1] == "2"
 
 
-def test_server_bad_model_raises():
+def test_server_bad_model_raises(idle_llama_server):
     p = free_port()
     with pytest.raises(RuntimeError):
         Server(server_args(Path("/nonexistent.gguf"), 1, p), p, startup_timeout=30)
@@ -32,7 +32,7 @@ def test_server_bad_model_raises():
 
 
 @pytest.mark.integration
-def test_real_server_completes(gguf):
+def test_real_server_completes(gguf, idle_llama_server):
     from dory.client import complete
 
     p = free_port()
@@ -66,3 +66,18 @@ def test_interrupt_during_startup_stops_child(monkeypatch, tmp_path):
     with pytest.raises(KeyboardInterrupt):
         Server([], 1)
     assert made and made[0]._p.poll() is not None
+
+
+def test_server_args_runtime_loops():
+    a = server_args(Path("m.gguf"), 4, 8080, slots=1, runtime_loops=True, spec_draft_loops=1)
+    assert "--override-kv" not in a and "--jinja" in a
+    i = a.index("--spec-type")
+    assert a[i:i + 6] == ["--spec-type", "draft-simple", "--spec-draft-n-max", "4", "--spec-draft-loops", "1"]
+    assert "--spec-type" not in server_args(Path("m.gguf"), 4, 8080, runtime_loops=True)
+
+
+def test_q8_applies_to_same_weights_draft():
+    args = server_args(Path("m.gguf"), 4, 8080, kv_type="q8_0",
+                       runtime_loops=True, spec_draft_loops=1)
+    for flag in ("-ctk", "-ctv", "-ctkd", "-ctvd"):
+        assert args[args.index(flag) + 1] == "q8_0"
